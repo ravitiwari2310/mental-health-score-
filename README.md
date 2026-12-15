@@ -1,221 +1,210 @@
-https://mental-health-score-2-wjhg.onrender.com/ website link 
-Absolutely. Based on your deployed project, I can make the README professional and suitable for your **GitHub repository/portfolio**. I checked the live website as well: it is a **Student Wellness Analytics / Mental Health Signal** application that predicts a mental-health score from **0–10** using lifestyle, academic, digital-habit, and stress-related inputs. ([Mental Health Signal][1])
 
-# 🧠 Mental Health Signal — Student Wellness Analytics
+# 🧠 Mental Health Signal – Student Wellness Analytics
 
-A machine learning web application that provides an **informational mental health score from 0–10** based on academic habits, digital behavior, lifestyle patterns, and perceived stress.
+**Python | Machine Learning | FastAPI | Scikit-learn**
 
-> **⚠️ Disclaimer:** This project is intended for educational and informational purposes only. It is **not a medical or clinical diagnosis** and should not be used as a substitute for professional mental-health advice.
+A machine learning web application that predicts a mental health score (0–10) based on lifestyle, academic habits, digital behaviour, and stress levels.
 
-## 🌐 Live Demo
-
-**Live Website:**
-[https://mental-health-score-2-wjhg.onrender.com/](https://mental-health-score-2-wjhg.onrender.com/)
-
-The application is deployed using **Render** and provides a simple web interface where users can enter their information and receive a predicted mental health score.
+The idea is to explore how everyday habits such as sleep, screen time, physical activity, and study hours relate to student wellness through a simple interactive application.
 
 ---
 
-## 📌 Project Overview
+## ★ Live Demo
 
-Mental health can be influenced by several aspects of daily life, including:
+<https://mental-health-score-2-wjhg.onrender.com/>
 
-* 📱 Screen time and phone usage
-* 🎓 Academic workload
-* 😴 Sleep duration
-* 🏃 Physical activity
-* 📚 Study hours
-* 😟 Perceived stress
-* 🌎 Country and demographic information
-* 💻 Digital platform usage
-
-This project uses a **Machine Learning model** to analyze these factors and generate a predicted mental health score between **0 and 10**.
-
-The goal is to demonstrate how machine learning can be integrated into a practical web application for **student wellness analytics**.
+The application is deployed on Render. Users can enter their details through the web interface and get a predicted score.
 
 ---
 
-## ✨ Features
+## ★ About the Project
 
-* 🧠 Machine-learning-based mental health score prediction
-* 📊 Score generated on a **0–10 scale**
-* 👤 User profile information
-* 🎓 Academic and digital habit analysis
-* 📱 Screen-time and phone-unlock inputs
-* 🏃 Physical activity tracking
-* 😴 Sleep-duration input
-* 😟 Perceived stress-level selection
-* 🌐 Interactive web interface
-* ⚡ Fast prediction through a REST API
-* ☁️ Cloud deployment using Render
-* 🔄 Option to run another prediction
+Mental health and daily habits are closely connected. Academic pressure, sleep patterns, screen time, and lifestyle choices can all be useful factors to explore when studying student wellness.
+
+I built this project to understand how a trained machine learning model can be connected to a web application and made accessible through a simple interface.
+
+The application takes user inputs, processes them through a trained ML model, and returns a predicted score between 0 and 10.
+
+**What the project covers:**
+
+- Machine learning-based score prediction.
+- Lifestyle and academic habit analysis.
+- Digital behaviour and screen-time inputs.
+- Data preprocessing and feature encoding.
+- Model integration with FastAPI.
+- Interactive web interface.
+- Deployment using Render.
 
 ---
 
-## 🖥️ User Inputs
+## ★ Features
 
-The application collects information from three main categories.
+- Mental health score prediction on a 0–10 scale.
+- User profile and demographic inputs.
+- Academic habit information.
+- Screen-time and phone usage analysis.
+- Sleep and physical activity inputs.
+- Stress-level selection.
+- Fast prediction through a REST API.
+- Option to submit another prediction.
+- Cloud deployment with Render.
+
+---
+
+## ★ User Inputs
+
+The application collects information from three main areas.
 
 ### 1. Profile
 
-* Age
-* Gender
-* Country
+- Age
+- Gender
+- Country
 
 ### 2. Academic & Digital Habits
 
-* Academic level
-* Most-used platform
-* Primary purpose of platform usage
-* Average daily screen time
-* Daily phone unlocks
+- Academic level
+- Most-used digital platform
+- Primary purpose of platform usage
+- Average daily screen time
+- Daily phone unlocks
 
 ### 3. Lifestyle & Stress
 
-* Study hours per day
-* Physical activity per day
-* Sleep per night
-* Perceived stress level:
-
-  * Low
-  * Medium
-  * High
-  * Very High
-
-The live application currently exposes these inputs through its web interface. ([Mental Health Signal][1])
+- Study hours per day
+- Physical activity per day
+- Sleep duration
+- Perceived stress level:
+  - Low
+  - Medium
+  - High
+  - Very High
 
 ---
 
-## 🏗️ System Architecture
+## ★ How It Works
+
+The application follows a simple flow from user input to prediction.
 
 ```text
-                    ┌─────────────────────┐
-                    │      User           │
-                    │  Web Browser        │
-                    └──────────┬──────────┘
-                               │
-                               ▼
-                    ┌─────────────────────┐
-                    │   Frontend          │
-                    │   HTML / CSS / JS   │
-                    └──────────┬──────────┘
-                               │
-                         API Request
-                               │
-                               ▼
-                    ┌─────────────────────┐
-                    │      FastAPI        │
-                    │     Backend         │
-                    └──────────┬──────────┘
-                               │
-                               ▼
-                    ┌─────────────────────┐
-                    │ Preprocessing       │
-                    │ & Feature Encoding   │
-                    └──────────┬──────────┘
-                               │
-                               ▼
-                    ┌─────────────────────┐
-                    │ Trained ML Model    │
-                    │ Mental_Health_      │
-                    │ Model.pkl            │
-                    └──────────┬──────────┘
-                               │
-                               ▼
-                    ┌─────────────────────┐
-                    │ Predicted Score     │
-                    │      0 – 10         │
-                    └─────────────────────┘
+        User Input
+             |
+             ▼
+       Web Interface
+        HTML / CSS / JS
+             |
+             ▼
+         FastAPI
+          Backend
+             |
+             ▼
+     Input Validation
+             |
+             ▼
+   Feature Preprocessing
+             |
+             ▼
+     Trained ML Model
+      (Joblib / PKL)
+             |
+             ▼
+     Predicted Score
+          (0–10)
+             |
+             ▼
+       Display Result
 ```
 
----
-
-## 🛠️ Technology Stack
-
-### Frontend
-
-* HTML
-* CSS
-* JavaScript
-
-### Backend
-
-* Python
-* FastAPI
-* Pydantic
-* Uvicorn
-
-### Machine Learning
-
-* Scikit-learn
-* Pandas
-* Joblib
-
-### Deployment
-
-* Render
-* GitHub
+The model is loaded when the backend starts, so it can generate predictions without training the model again for every request.
 
 ---
 
-## 🤖 Machine Learning Workflow
+## ★ Machine Learning Workflow
 
-The machine learning pipeline follows these major steps:
+The project follows these steps:
 
 ```text
 Raw Dataset
-     ↓
+     |
+     ▼
 Data Cleaning
-     ↓
+     |
+     ▼
 Exploratory Data Analysis
-     ↓
+     |
+     ▼
 Feature Engineering
-     ↓
+     |
+     ▼
 Categorical Encoding
-     ↓
-Feature Preprocessing
-     ↓
+     |
+     ▼
+Data Preprocessing
+     |
+     ▼
 Model Training
-     ↓
+     |
+     ▼
 Model Evaluation
-     ↓
-Model Serialization
-     ↓
+     |
+     ▼
+Model Saving
+     |
+     ▼
 FastAPI Integration
-     ↓
+     |
+     ▼
 Web Application
-     ↓
+     |
+     ▼
 Render Deployment
 ```
 
-The trained model is saved and loaded using **Joblib**, allowing the FastAPI backend to make predictions without retraining the model every time the application starts.
+The trained model is saved using Joblib and loaded by the FastAPI backend whenever the application runs.
 
 ---
 
-## 🔌 Backend API
+## ★ Technology Stack
 
-The backend is developed using **FastAPI**.
+| Technology | Purpose |
+|---|---|
+| Python | Main programming language |
+| Pandas | Data handling and preprocessing |
+| Scikit-learn | Machine learning and preprocessing |
+| Joblib | Saving and loading the trained model |
+| FastAPI | Backend and API development |
+| Pydantic | Input validation |
+| Uvicorn | Running the FastAPI server |
+| HTML | Webpage structure |
+| CSS | Interface styling |
+| JavaScript | Frontend interactions |
+| Render | Cloud deployment |
+| GitHub | Version control and project hosting |
 
-The application loads the trained model:
+---
+
+## ★ Backend & API
+
+The backend is developed using FastAPI.
+
+It handles the complete prediction process:
+
+1. Receives information from the frontend.
+2. Validates the submitted inputs.
+3. Prepares the features for the model.
+4. Loads the trained model.
+5. Generates the prediction.
+6. Sends the result back to the frontend.
+
+The trained model is loaded using Joblib:
 
 ```python
 model = joblib.load("Mental_Health_Model.pkl")
 ```
 
-User data is received through a structured API request and passed to the trained model to generate the predicted score.
-
-FastAPI is responsible for:
-
-1. Receiving user input
-2. Validating the input
-3. Preparing the features
-4. Passing the features to the ML model
-5. Generating the prediction
-6. Returning the prediction to the frontend
-
 ---
 
-## 📁 Project Structure
+## ★ Project Structure
 
 ```text
 mental-health/
@@ -236,11 +225,11 @@ mental-health/
 └── README.md
 ```
 
-> The exact folder structure may vary depending on how the frontend files are organized in the repository.
+*The structure above is based on the supplied project description. Adjust it if the actual repository has a different folder arrangement.*
 
 ---
 
-## ⚙️ Installation & Local Setup
+## ★ How to Run Locally
 
 ### 1. Clone the repository
 
@@ -255,7 +244,7 @@ cd mental-health
 python -m venv venv
 ```
 
-### 3. Activate the virtual environment
+### 3. Activate the environment
 
 **Windows PowerShell:**
 
@@ -269,13 +258,13 @@ python -m venv venv
 pip install -r requirements.txt
 ```
 
-### 5. Run the FastAPI application
+### 5. Start the application
 
 ```bash
 uvicorn main:app --reload
 ```
 
-The application should then be available locally at:
+Open the following address in your browser:
 
 ```text
 http://127.0.0.1:8000
@@ -283,123 +272,67 @@ http://127.0.0.1:8000
 
 ---
 
-## 📦 Requirements
+## ★ Deployment
 
-The project uses dependencies such as:
+The application is deployed using Render.
 
-```text
-fastapi
-uvicorn
-pydantic
-joblib
-pandas
-scikit-learn
-```
-
-For reproducibility, the project should use the versions specified in `requirements.txt`.
-
----
-
-## ☁️ Deployment
-
-The application is deployed on **Render**.
-
-Deployment process:
+Deployment flow:
 
 ```text
 GitHub Repository
-        ↓
-      Render
-        ↓
-Build Environment
-        ↓
-Install requirements
-        ↓
-Start FastAPI server
-        ↓
-Public Web Application
+       |
+       ▼
+     Render
+       |
+       ▼
+Install Dependencies
+       |
+       ▼
+Start FastAPI Server
+       |
+       ▼
+Live Web Application
 ```
 
-### Render Start Command
+**Start command:**
 
 ```bash
 uvicorn main:app --host 0.0.0.0 --port $PORT
 ```
 
-The deployed application is available at:
-
-**[https://mental-health-score-2-wjhg.onrender.com/](https://mental-health-score-2-wjhg.onrender.com/)**
-
----
-
-## 🎯 Project Objectives
-
-The main objectives of this project are:
-
-* To build an end-to-end machine learning application.
-* To understand the complete ML deployment lifecycle.
-* To integrate a trained ML model with a FastAPI backend.
-* To create a user-friendly web interface.
-* To deploy the application on a cloud platform.
-* To demonstrate how lifestyle and behavioral data can be used for analytical predictions.
+**Live Application:**  
+https://mental-health-score-2-wjhg.onrender.com/
 
 ---
 
-## 🔮 Future Improvements
+## ★ Future Improvements
 
-Possible improvements include:
+Some areas that could be explored further:
 
-* 📈 Add prediction history and visualization
-* 📊 Provide personalized trend analysis
-* 🔐 Add user authentication
-* 🗄️ Store prediction history in a database
-* 📱 Improve mobile responsiveness
-* 📉 Add model performance metrics to the dashboard
-* 🔄 Implement automated model retraining
-* 🧪 Add model monitoring and data validation
-* 🚀 Add CI/CD using GitHub Actions
-* 🧠 Compare multiple machine-learning algorithms
-* 📋 Provide more detailed explanations of prediction factors
+- Add prediction history.
+- Store results in a database.
+- Include visual summaries of user inputs.
+- Compare different machine learning algorithms.
+- Add model performance metrics.
+- Improve mobile responsiveness.
+- Introduce model monitoring and data validation.
+- Provide more information about the factors influencing predictions.
 
 ---
 
-## ⚠️ Important Disclaimer
+## ★ Disclaimer
 
-This application is an **educational machine-learning project**.
+This is an educational machine learning project intended for informational purposes only.
 
-The generated score should **not** be interpreted as a medical diagnosis, psychological assessment, or professional recommendation.
-
-If someone is experiencing mental-health difficulties, they should seek appropriate support from a qualified professional or a trusted person.
+The predicted score is not a medical diagnosis or a clinical assessment. It should not be used as a substitute for professional mental health advice or support.
 
 ---
 
-## 👨‍💻 Author
+## ★ Project Links
 
-**Ravi Tiwari**
-
-B.Tech Mechanical Engineering
-Punjab Engineering College (PEC), Chandigarh
-
-### Skills Demonstrated
-
-* Python
-* Pandas
-* Scikit-learn
-* Machine Learning
-* FastAPI
-* REST APIs
-* HTML / CSS / JavaScript
-* Git & GitHub
-* Cloud Deployment
-* Render
+**Live Demo:**  
+https://mental-health-score-2-wjhg.onrender.com/
 
 ---
 
-## ⭐ Project
-
-If you find this project useful or interesting, consider giving the repository a ⭐ on GitHub.
-
-**Live Demo:**
-[https://mental-health-score-2-wjhg.onrender.com/](https://mental-health-score-2-wjhg.onrender.com/)
-
-[1]: https://mental-health-score-2-wjhg.onrender.com/ "Mental Health Signal — Student Wellness Analytics"
+*Built as an end-to-end machine learning project, covering data preprocessing, model development, API integration, and cloud deployment.*
